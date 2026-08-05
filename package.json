@@ -1,0 +1,17 @@
+{
+  "name": "bar-generator",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "type-check": "tsc --noEmit",
+    "compare-judges": "bash scripts/compare-judge-modes.sh",
+    "eval-topics": "bash scripts/eval-topics.sh"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241230.0",
+    "typescript": "^5.4.5",
+    "wrangler": "^3.96.0"
+  }
+}

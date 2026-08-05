@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quotable — AI Caption Generator</title>
+  <meta name="description" content="Type any topic. Walk away quotable." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quotable — AI caption generator" />
+  <meta property="og:description" content="Type a topic. Walk away quotable." />
+  <meta property="og:site_name" content="Quotable" />
+  <!-- Absolute URL required by OG/Twitter crawlers. Update to the custom domain once one is live. -->
+  <meta property="og:image" content="https://bar-generator.chmpgneptry.workers.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Quotable — AI caption generator" />
+  <meta name="twitter:description" content="Type a topic. Walk away quotable." />
+  <meta name="twitter:image" content="https://bar-generator.chmpgneptry.workers.dev/og-image.png" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0b09'/%3E%3Ctext x='16' y='24' font-size='26' font-family='Georgia,serif' font-style='italic' fill='%23c49a3c' text-anchor='middle'%3E%E2%80%9C%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <span class="wordmark">Quotable</span>
+    <span class="wordmark-sub">AI caption generator</span>
+  </header>
+
+  <main class="main">
+
+    <div class="hero">
+      <p class="tagline">Type a topic.<br>Walk away quotable.</p>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrap">
+        <input
+          id="topic"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="80"
+          placeholder="a topic, a feeling, a moment…"
+        />
+        <span class="char-count" id="char-count"></span>
+      </div>
+      <button id="generate-btn" class="btn-generate">
+        <span class="btn-label">Caption it</span>
+        <span class="btn-loading" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+      <div class="chip-row" id="chip-row">
+        <button class="chip" type="button" data-topic="EBITDA">EBITDA</button>
+        <button class="chip" type="button" data-topic="my ex">my ex</button>
+        <button class="chip" type="button" data-topic="jet lag">jet lag</button>
+        <button class="chip" type="button" data-topic="a 401k">a 401k</button>
+        <button class="chip" type="button" data-topic="Monday">Monday</button>
+      </div>
+    </div>
+
+    <div class="result-area" id="result-area" aria-live="polite">
+
+      <div class="card" id="card">
+        <div class="card-quote" aria-hidden="true">"</div>
+        <div class="card-bar" id="card-bar"></div>
+        <div class="card-meta">
+          <span class="card-topic" id="card-topic"></span>
+          <span class="card-watermark">quotable.ai</span>
+        </div>
+      </div>
+
+      <p class="card-note" id="card-note"></p>
+
+      <div class="card-actions">
+        <button class="btn-action" id="reroll-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.88M13.5 2v3.5H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Run it back
+        </button>
+        <button class="btn-action" id="download-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1v9M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download
+        </button>
+        <button class="btn-action" id="share-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M11 1l4 4-4 4M15 5H6a4 4 0 000 8h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="share-label">Share</span>
+        </button>
+      </div>
+
+      <div class="feedback-row" id="feedback-row">
+        <button class="btn-feedback" id="feedback-poop" aria-label="Miss">💩</button>
+        <button class="btn-feedback" id="feedback-fire" aria-label="Fire">🔥</button>
+        <button class="btn-feedback-undo" id="feedback-undo" aria-label="Undo rating">undo</button>
+        <span class="feedback-thanks" id="feedback-thanks"></span>
+      </div>
+
+    </div>
+
+    <div class="error-area" id="error-area" role="alert"></div>
+
+    <!--
+      AdSense slot placeholder. Wire the real unit here once AdSense is approved:
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX"
+           data-ad-slot="XXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      Plus the loader script in <head>:
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script>
+    -->
+    <div class="ad-slot" id="ad-slot" aria-hidden="true"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>AI caption tool &mdash; not affiliated with or endorsed by any artist. &copy; 2026 Quotable. <a href="privacy.html">Privacy</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
